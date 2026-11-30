@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reservas de Vuelos</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Sistema de Reservas de Vuelos</h1>
+        <p>Tema: Funciones de Orden Superior — ENTREGA NRO 7</p>
+    </header>
+
+    <main class="layout-tres-columnas">
+        <section class="columna">
+            <h2>Asientos disponibles</h2>
+            <div id="pasajeros-container"></div>
+        </section>
+
+        <!-- Columna 2: Formulario de datos del pasajero y cálculo de cuotas -->
+        <section class="columna">
+            <h2>Datos del pasajero</h2>
+            <form id="form-pasajero">
+                <div class="campo">
+                    <label id="label-asiento-seleccionado">Asiento seleccionado: Ninguno</label>
+                </div>
+                <div class="campo">
+                    <label for="nombre-pasajero">Nombre y apellido</label>
+                    <input type="text" id="nombre-pasajero" placeholder="Ej. Ana Gómez" required>
+                </div>
+
+                <div class="campo">
+                    <label for="dni-pasajero">DNI / Pasaporte</label>
+                    <input type="text" id="dni-pasajero" placeholder="Ej. 23841290" required>
+                </div>
+
+                <div class="campo">
+                    <label for="email-pasajero">Correo electrónico</label>
+                    <input type="email" id="email-pasajero" placeholder="robertodavid@gmail.com" required>
+                </div>
+
+                <div class="campo">
+                    <label for="peso-equipaje">Peso Equipaje kg</label>
+                    <input type="number" min="0" step="1" id="peso-equipaje" placeholder="20" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="exceso-equipaje">Exceso de Equipaje $</label>
+                    <input type="number" id="exceso-equipaje" placeholder="0" required>
+                </div>
+
+                <hr class="divisor">
+                <button type="button" id="AgregarCarro">Sumar al carro</button>
+                <div id="edicion-pasajeros"></div>
+            </form>
+        </section>
+
+        <!-- Columna 3: Carrito de compras -->
+        <section class="columna">
+            <h2>Carrito de compras</h2>
+            <ul id="carrito-lista"></ul>
+            <p class="carrito-total">Total acumulado: $<span id="carrito-total">0</span></p>
+            <h3>Calcular cuotas</h3>
+            <div class="campo">
+                <label for="precio">Total / Precio a financiar ($)</label>
+                <input type="number" id="precio" min="0" step="0.01" placeholder="Se actualiza al comprar o ingresalo">
+            </div>
+
+            <div class="campo">
+                <label for="cuotas">Cantidad de cuotas</label>
+                <select id="cuotas">
+                    <option value="6">6 cuotas</option>
+                    <option value="12">12 cuotas</option>
+                </select>
+            </div>
+            <button type="button" id="confirmar-reserva">Confirmar reserva</button>
+            <div id="feedback-carrito"></div>
+        </section>
+    </main>
+</body>
+</html>
