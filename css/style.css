@@ -152,3 +152,8 @@ button:disabled {
     border: 1px solid #4ade80;
     font-size: 0.9rem;
 }
+
+.asiento-activo {
+    font-weight: bold;
+    color: #1d4ed8;
+}
