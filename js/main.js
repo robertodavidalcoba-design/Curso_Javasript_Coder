@@ -39,11 +39,7 @@ function renderizarAsientos(listaAsientos) {
   let html = ""
   listaAsientos.forEach((asiento) => {
     const esSeleccionado = asientoSeleccionado && asientoSeleccionado.id === asiento.id
-    const clase = asiento.ocupado
-      ? "asiento-comprado"
-      : esSeleccionado
-        ? "asiento-seleccionado"
-        : ""
+    const clase = asiento.ocupado ? "asiento-comprado" : esSeleccionado ? "asiento-seleccionado" : ""
 
     html += `
       <div class="tarjeta-asiento ${clase}">
@@ -68,9 +64,7 @@ function renderizarAsientos(listaAsientos) {
 function seleccionarAsiento(asiento) {
   asientoSeleccionado = asiento
 
-  labelAsiento.innerHTML = `
-    Asiento seleccionado:
-    <span class="asiento-activo">N° ${asiento.id} (${asiento.nombre}) - $${asiento.precio}</span>`
+  labelAsiento.innerHTML = `Asiento seleccionado:<span class="asiento-activo">N° ${asiento.id} (${asiento.nombre}) - $${asiento.precio}</span>`
 
   inputPrecio.value = asiento.precio
   renderizarAsientos(asientos)
